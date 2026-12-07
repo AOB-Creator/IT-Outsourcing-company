@@ -180,11 +180,11 @@
       "tags": ["AI qidiruv", "Parsing", "Analitika"]
     },
     {
-      "id": "budget-controller",
-      "category": "Shaxsiy moliya",
-      "name": "Budget Controller",
-      "description": "Moliyani boshqarish ilovasi: kvitansiyalar Telegram orqali kiritiladi, KATM hisoboti asosida kreditlar bir joyda, limit va prognozlar. Kirish Telegram 2FA orqali.",
-      "tags": ["Fintech", "Telegram bot", "2FA"]
+      "id": "perfin",
+      "category": "Shaxsiy moliya · Fintech",
+      "name": "PerFin",
+      "description": "Pulingiz qayerga ketayotganini aniq biling: hisoblar, xarajatlar, byudjet va kreditlar (KATM) bir joyda. Click, Payme va bank SMS kvitansiyalari Telegram orqali avtomatik kiritiladi.",
+      "tags": ["Fintech", "Telegram bot", "KATM"]
     },
     {
       "id": "navexa-wms",

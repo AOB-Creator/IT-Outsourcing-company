@@ -180,11 +180,11 @@
       "tags": ["AI search", "Scraping", "Analytics"]
     },
     {
-      "id": "budget-controller",
-      "category": "Personal finance",
-      "name": "Budget Controller",
-      "description": "Money management app: receipts via Telegram, all loans from the credit bureau report in one place, limits and forecasts. Sign-in with Telegram 2FA.",
-      "tags": ["Fintech", "Telegram bot", "2FA"]
+      "id": "perfin",
+      "category": "Personal finance · Fintech",
+      "name": "PerFin",
+      "description": "Know exactly where your money goes: accounts, expenses, budget and loans (KATM credit bureau) in one place. Click, Payme and bank SMS receipts are added automatically via Telegram.",
+      "tags": ["Fintech", "Telegram bot", "KATM"]
     },
     {
       "id": "navexa-wms",

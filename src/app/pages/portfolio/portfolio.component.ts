@@ -20,7 +20,7 @@ interface Project extends ProjectText {
 const PROJECT_LINKS: Record<string, string> = {
   'adn-space': 'https://adn-space.vercel.app',
   'tender-ai': 'https://tender-ai-bice-zeta.vercel.app',
-  'budget-controller': 'https://budget-controller-web.vercel.app',
+  perfin: 'https://www.perfin.uz',
   'navexa-wms': 'https://warehouse-management-system-delta-seven.vercel.app',
   lexform: 'https://lex-form.vercel.app',
   'escape-booking': 'https://escape-booking-omega.vercel.app',

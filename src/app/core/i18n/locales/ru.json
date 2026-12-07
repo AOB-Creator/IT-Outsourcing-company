@@ -180,11 +180,11 @@
       "tags": ["AI-поиск", "Парсинг", "Аналитика"]
     },
     {
-      "id": "budget-controller",
-      "category": "Личные финансы",
-      "name": "Budget Controller",
-      "description": "Приложение для управления финансами: чеки через Telegram, все кредиты по отчёту КАТМ в одном месте, лимиты и прогнозы. Вход с 2FA через Telegram.",
-      "tags": ["Fintech", "Telegram-бот", "2FA"]
+      "id": "perfin",
+      "category": "Личные финансы · Fintech",
+      "name": "PerFin",
+      "description": "Знайте, куда уходят ваши деньги: счета, расходы, бюджет и кредиты (КАТМ) в одном месте. Квитанции Click, Payme и банковские SMS вносятся автоматически через Telegram.",
+      "tags": ["Fintech", "Telegram-бот", "КАТМ"]
     },
     {
       "id": "navexa-wms",

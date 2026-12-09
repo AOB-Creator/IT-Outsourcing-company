@@ -102,11 +102,11 @@
   background: var(--bg-2);
 
   img { width: 100%; height: auto; padding: 10px; border-radius: 10px; background: #fff; }
-  span { font: 400 0.64rem / 1.4 var(--font-mono); text-align: center; color: var(--fg-3); }
+  span { font: 400 0.64rem / 1.4 var(--font-body); text-align: center; color: var(--fg-3); }
 }
 
 .direct__phone {
-  font: 400 0.72rem var(--font-mono);
+  font: 400 0.72rem var(--font-body);
   letter-spacing: 0.04em;
   color: var(--fg-3);
 }
@@ -122,7 +122,7 @@
   align-items: center;
   gap: 14px;
   margin-bottom: 4px;
-  font: 500 var(--fs-eyebrow) var(--font-mono);
+  font: 500 var(--fs-eyebrow) var(--font-body);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--fg-3);

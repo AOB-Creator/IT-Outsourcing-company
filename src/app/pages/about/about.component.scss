@@ -10,6 +10,8 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+
+  h2 { font-weight: 400; }
 }
 
 .history__list ul {
@@ -59,9 +61,12 @@
 }
 
 .team-card__count {
-  font: 600 2.6rem / 1 var(--font-display);
-  letter-spacing: -0.04em;
-  color: var(--fg);
+  font: 300 3rem / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #ffffff 30%, #7f8fb0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .certs {
@@ -77,9 +82,10 @@
   gap: 10px;
   padding: 12px 20px;
   border-radius: var(--r-pill);
-  background: var(--surface);
+  background: var(--glass-fill), var(--surface);
   border: 1px solid var(--line);
-  font: 500 0.85rem var(--font-mono);
+  box-shadow: var(--shadow-inset);
+  font: 500 0.85rem var(--font-body);
   letter-spacing: 0.06em;
   color: var(--fg);
 

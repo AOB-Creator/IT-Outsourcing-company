@@ -2,13 +2,18 @@ import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/cor
 import { TranslateService } from '../../core/i18n/translate.service';
 import { ConsultModalService } from '../../core/consult-modal.service';
 import { SeoService } from '../../core/seo.service';
-import { IconComponent } from '../../shared/icon/icon.component';
+import { IconComponent, IconName } from '../../shared/icon/icon.component';
 
 interface IndustryItem {
   title: string;
   desc: string;
   points: string[];
 }
+
+// One icon per industry, in the order of `industriesItems`.
+const INDUSTRY_ICONS: IconName[] = [
+  'bank', 'coins', 'cart', 'umbrella', 'book', 'heart', 'store', 'truck', 'factory', 'utensils', 'helmet',
+];
 
 @Component({
   selector: 'app-industries',
@@ -27,6 +32,10 @@ export class IndustriesComponent {
     effect(() =>
       this.seo.set(this.i18n.t('meta.titles.industries'), this.i18n.t('meta.descriptions.industries')),
     );
+  }
+
+  iconFor(index: number): IconName {
+    return INDUSTRY_ICONS[index] ?? 'layers';
   }
 
   get industries(): IndustryItem[] {

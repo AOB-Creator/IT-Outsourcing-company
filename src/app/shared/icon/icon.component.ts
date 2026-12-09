@@ -4,7 +4,8 @@ import { NgSwitch, NgSwitchCase } from '@angular/common';
 export type IconName =
   | 'layers' | 'cart' | 'shield' | 'check' | 'users' | 'lock' | 'sprint'
   | 'telegram' | 'phone' | 'mail' | 'arrow-right' | 'menu' | 'close'
-  | 'chevron-down' | 'clock' | 'award' | 'globe' | 'linkedin' | 'star';
+  | 'chevron-down' | 'clock' | 'award' | 'globe' | 'linkedin' | 'star'
+  | 'bank' | 'coins' | 'umbrella' | 'book' | 'heart' | 'store' | 'truck' | 'factory' | 'utensils' | 'helmet';
 
 @Component({
   selector: 'app-icon',
@@ -85,6 +86,64 @@ export type IconName =
         <ng-container *ngSwitchCase="'arrow-right'">
           <path d="M4 12h16"></path>
           <path d="m13.5 5.5 6.5 6.5-6.5 6.5"></path>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'bank'">
+          <path d="M3 10 12 4l9 6"></path>
+          <path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"></path>
+          <path d="M3 20h18"></path>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'coins'">
+          <circle cx="9" cy="9" r="5"></circle>
+          <path d="M14.6 6.4a5 5 0 1 1-5.2 8.4"></path>
+          <path d="M9 7v4"></path>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'umbrella'">
+          <path d="M3 12a9 9 0 0 1 18 0Z"></path>
+          <path d="M12 12v6a2 2 0 0 0 4 0"></path>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'book'">
+          <path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"></path>
+          <path d="M8 7h7"></path>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'heart'">
+          <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"></path>
+          <path d="M8 11h2l1-2 2 4 1-2h2"></path>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'store'">
+          <path d="M4 9 5.5 4h13L20 9"></path>
+          <path d="M4 9h16v1a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 10Z"></path>
+          <path d="M5 13v7h14v-7"></path>
+          <path d="M10 20v-4h4v4"></path>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'truck'">
+          <path d="M2 6h11v10H2z"></path>
+          <path d="M13 9h4l4 4v3h-8"></path>
+          <circle cx="6" cy="18" r="2"></circle>
+          <circle cx="17" cy="18" r="2"></circle>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'factory'">
+          <path d="M3 20V10l5 3v-3l5 3V6h4l1 4h3v10Z"></path>
+          <path d="M7 16h1M12 16h1M17 16h1"></path>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'utensils'">
+          <path d="M7 3v18"></path>
+          <path d="M4 3v5a3 3 0 0 0 6 0V3"></path>
+          <path d="M17 21V3c-2 1.5-3 4-3 7v4h3"></path>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'helmet'">
+          <path d="M4 17h16v2H4z"></path>
+          <path d="M6 17v-3a6 6 0 0 1 12 0v3"></path>
+          <path d="M10 8.3V6h4v2.3"></path>
         </ng-container>
 
         <ng-container *ngSwitchCase="'menu'">

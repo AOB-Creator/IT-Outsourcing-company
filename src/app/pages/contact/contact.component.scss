@@ -33,7 +33,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 400 0.72rem var(--font-mono);
+  font: 400 0.72rem var(--font-body);
   color: var(--fg-3);
 
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); }
@@ -61,7 +61,7 @@
   flex-direction: column;
   gap: 8px;
 
-  label { font: 500 var(--fs-eyebrow) var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); }
+  label { font: 500 var(--fs-eyebrow) var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); }
 }
 
 .form-field--invalid .field { border-color: #f16a6a; }

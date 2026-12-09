@@ -671,16 +671,3 @@
 
   p { max-width: 440px; color: var(--fg-3); }
 }
-
-/* ---------- Final CTA ---------- */
-.final-cta { overflow: hidden; }
-.final-cta__beam { top: 10%; right: -600px; opacity: 0.6; }
-
-.final-cta__panel {
-  padding: clamp(48px, 7vw, 88px) clamp(20px, 4vw, 48px);
-  overflow: hidden;
-  border-radius: 28px;
-  background: radial-gradient(70% 90% at 50% 120%, rgba(47, 109, 255, 0.45), transparent 70%), var(--glass-fill), rgba(8, 15, 30, 0.72);
-
-  h2 { font-weight: 400; }
-}

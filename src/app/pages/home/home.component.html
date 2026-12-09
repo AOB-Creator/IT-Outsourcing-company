@@ -1,71 +1,125 @@
 <!-- Hero -->
 <section class="hero">
-  <div class="grid-bg" aria-hidden="true"></div>
-  <div class="glow-spot hero__glow hero__glow--a" aria-hidden="true"></div>
-  <div class="glow-spot hero__glow hero__glow--b" aria-hidden="true"></div>
+  <div class="beam hero__beam" aria-hidden="true"></div>
+  <div class="beam hero__beam hero__beam--soft" aria-hidden="true"></div>
+  <pre class="bits hero__bits hero__bits--l" aria-hidden="true">{{ bitsLeft }}</pre>
+  <pre class="bits hero__bits hero__bits--r" aria-hidden="true">{{ bitsRight }}</pre>
 
   <div class="container hero__inner">
-    <div class="hero__content">
-      <span class="eyebrow eyebrow--pill">{{ i18n.t('home.hero.eyebrow') }}</span>
-      <h1>
-        {{ i18n.t('home.hero.title') }}
-        <span class="text-accent">{{ i18n.t('home.hero.titleAccent') }}</span>
-      </h1>
-      <p class="lead hero__lead">{{ i18n.t('home.hero.subtitle') }}</p>
-      <div class="hero__actions">
-        <button type="button" class="btn btn--primary btn--lg" (click)="consult.open()">
-          {{ i18n.t('home.hero.ctaPrimary') }}
-          <span class="btn__icon"><app-icon name="arrow-right" [size]="16" /></span>
-        </button>
-        <a class="btn btn--ghost btn--lg" [routerLink]="navPath('portfolio')">{{ i18n.t('home.hero.ctaSecondary') }}</a>
+    <span class="eyebrow eyebrow--pill">{{ i18n.t('home.hero.eyebrow') }}</span>
+    <h1>
+      <span class="text-gradient">{{ i18n.t('home.hero.title') }}</span>
+      <span class="hero__accent">{{ i18n.t('home.hero.titleAccent') }}</span>
+    </h1>
+    <p class="lead hero__lead">{{ i18n.t('home.hero.subtitle') }}</p>
+    <div class="hero__actions">
+      <button type="button" class="btn btn--primary btn--lg" (click)="consult.open()">
+        {{ i18n.t('home.hero.ctaPrimary') }}
+        <span class="btn__icon"><app-icon name="arrow-right" [size]="16" /></span>
+      </button>
+      <a class="btn btn--ghost btn--lg" [routerLink]="navPath('portfolio')">{{ i18n.t('home.hero.ctaSecondary') }}</a>
+    </div>
+    <ul class="hero__facts">
+      <li><app-icon name="users" [size]="15" />{{ i18n.t('home.hero.stat1Label') }}</li>
+      <li><app-icon name="award" [size]="15" />{{ i18n.t('home.hero.stat2Label') }}</li>
+      <li><app-icon name="layers" [size]="15" />{{ i18n.t('home.hero.stat3Label') }}</li>
+    </ul>
+  </div>
+
+  <!-- Decorative collage of glass widgets -->
+  <div class="container collage" aria-hidden="true">
+    <div class="glass w w--stat">
+      <strong>99.9</strong><span>uptime %</span>
+      <div class="w-stack">@for (b of [1, 2, 3, 4, 5, 6]; track b) {<i></i>}</div>
+    </div>
+
+    <div class="glass w w--flow">
+      <h3>{{ i18n.t('home.visual.flowTitle') }}</h3>
+      <div class="flow">
+        <ol>
+          @for (step of flowSteps; track step) {
+            <li>{{ step }}</li>
+          }
+        </ol>
+        <span class="flow__out">{{ i18n.t('home.visual.flowOutput') }}</span>
       </div>
-      <ul class="hero__facts">
-        <li><app-icon name="users" [size]="16" />{{ i18n.t('home.hero.stat1Label') }}</li>
-        <li><app-icon name="award" [size]="16" />{{ i18n.t('home.hero.stat2Label') }}</li>
-        <li><app-icon name="layers" [size]="16" />{{ i18n.t('home.hero.stat3Label') }}</li>
+    </div>
+
+    <span class="tile w--cloud"><app-icon name="layers" [size]="26" /></span>
+
+    <div class="glass w w--compliance">
+      <h3>{{ i18n.t('home.visual.complianceTitle') }}</h3>
+      <ul>
+        @for (row of complianceRows; track row.label) {
+          <li>
+            <span>{{ row.label }}</span><b>{{ row.value }}%</b>
+            @if (row.bar) { <i [style.width.%]="row.value"></i> }
+          </li>
+        }
       </ul>
     </div>
 
-    <div class="hero__visual" aria-hidden="true">
-      <div class="bezel hero__panel">
-        <div class="bezel__core panel">
-          <div class="panel__bar">
-            <span class="panel__dots"><i></i><i></i><i></i></span>
-            <span class="meta">core-banking · prod</span>
-            <span class="panel__live"><i></i>LIVE</span>
-          </div>
+    <div class="glass w w--dial">
+      <svg viewBox="0 0 120 120">
+        @for (t of dialTicks; track t.a) {
+          <line x1="60" y1="8" x2="60" y2="16" [attr.transform]="'rotate(' + t.a + ' 60 60)'" [class.on]="t.on" />
+        }
+      </svg>
+      <strong>98</strong><span>SLA</span>
+    </div>
 
-          <div class="panel__main">
-            <div>
-              <span class="label">Uptime · 30d</span>
-              <span class="panel__big">99.98<small>%</small></span>
-            </div>
-            <svg class="panel__chart" viewBox="0 0 240 72" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="heroChartFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#4f7dff" stop-opacity="0.45" />
-                  <stop offset="1" stop-color="#4f7dff" stop-opacity="0" />
-                </linearGradient>
-              </defs>
-              <path d="M0 52 L20 46 L40 50 L60 38 L80 42 L100 30 L120 34 L140 22 L160 28 L180 16 L200 20 L220 10 L240 14 L240 72 L0 72 Z" fill="url(#heroChartFill)" />
-              <path d="M0 52 L20 46 L40 50 L60 38 L80 42 L100 30 L120 34 L140 22 L160 28 L180 16 L200 20 L220 10 L240 14" fill="none" stroke="#6f97ff" stroke-width="2" vector-effect="non-scaling-stroke" />
-            </svg>
-          </div>
+    <span class="tile tile--dark w--spark"><app-icon name="award" [size]="24" /></span>
 
-          <div class="panel__metrics">
-            <div><span class="label">P95 latency</span><strong>84<small>ms</small></strong></div>
-            <div><span class="label">Req / sec</span><strong>2.4<small>k</small></strong></div>
-            <div><span class="label">Deploys</span><strong>37</strong></div>
-            <div><span class="label">Incidents</span><strong class="is-ok">0</strong></div>
-          </div>
-
-          <ul class="panel__log">
-            <li><span class="ok"></span><code>credit-scoring</code> v2.4.1 deployed<time>2m</time></li>
-            <li><span class="ok"></span><code>kyc-service</code> checks passed<time>14m</time></li>
-            <li><span class="info"></span><code>payments-api</code> scaled to 6 pods<time>1h</time></li>
-          </ul>
-        </div>
+    <div class="glass w w--core">
+      <h3>{{ i18n.t('home.visual.coreTitle') }}</h3>
+      <div class="planet">
+        <svg class="planet__bits" viewBox="0 0 400 200">
+          <defs>
+            <path id="arcA" d="M20 190 A190 150 0 0 1 380 190" />
+            <path id="arcB" d="M50 200 A160 120 0 0 1 350 200" />
+          </defs>
+          <text><textPath href="#arcA">1100101  10001011  1001010110  010  001  10010101  011</textPath></text>
+          <text class="dim"><textPath href="#arcB">0110  1000101  10001011  1001  0100110  1101</textPath></text>
+        </svg>
+        <i class="planet__body"></i>
       </div>
+    </div>
+
+    <span class="tile tile--dark w--globe"><app-icon name="globe" [size]="24" /></span>
+
+    <div class="glass w w--chart">
+      <span class="chip-up">+25%</span>
+      <svg viewBox="0 0 100 60" preserveAspectRatio="none">
+        <path class="area" d="M0 55 L20 50 L38 52 L55 36 L72 30 L100 6 L100 60 L0 60 Z" />
+        <path d="M0 55 L20 50 L38 52 L55 36 L72 30 L100 6" />
+      </svg>
+    </div>
+
+    <div class="glass w w--shield">
+      <h3>{{ i18n.t('home.visual.securityTitle') }}</h3>
+      <div class="shield">
+        <svg viewBox="0 0 64 72">
+          <path d="M32 2 L60 12 V34 C60 52 47 64 32 70 C17 64 4 52 4 34 V12 Z" />
+          <path class="tick" d="M20 36 L29 45 L45 27" />
+        </svg>
+      </div>
+    </div>
+
+    <span class="tile w--doc"><app-icon name="lock" [size]="24" /></span>
+
+    <div class="glass w w--analytics">
+      <h3>{{ i18n.t('home.visual.analyticsTitle') }}</h3>
+      <div class="dots">@for (d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track d) {<i></i>}</div>
+      <span class="bar bar--a"></span>
+      <span class="bar bar--b"></span>
+    </div>
+
+    <div class="glass w w--feed">
+      <ul>
+        @for (item of feed; track item.role) {
+          <li><span class="avatar">{{ item.role.slice(0, 2) }}</span><b>{{ item.role }}</b><small>{{ item.action }}</small></li>
+        }
+      </ul>
     </div>
   </div>
 </section>
@@ -73,7 +127,7 @@
 <!-- Trust line -->
 <section class="trust">
   <div class="container">
-    <div class="trust__grid">
+    <div class="glass trust__grid">
       @for (stat of stats; track stat.label; let i = $index) {
         <div class="trust__item" appReveal [revealDelay]="i * 80">
           <span class="trust__value">{{ stat.value }}</span>
@@ -86,19 +140,18 @@
 
 <!-- Services -->
 <section class="section" id="services">
+  <div class="beam section-beam" aria-hidden="true"></div>
   <div class="container">
-    <div class="section-head section-head--split">
-      <div>
-        <span class="eyebrow">{{ i18n.t('nav.services') }}</span>
-        <h2>{{ i18n.t('home.servicesSection.title') }}</h2>
-      </div>
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{{ i18n.t('nav.services') }}</span>
+      <h2 class="text-gradient">{{ i18n.t('home.servicesSection.title') }}</h2>
       <p class="lead">{{ i18n.t('home.servicesSection.subtitle') }}</p>
     </div>
 
     <div class="services-grid">
       @for (service of services; track service.id; let i = $index) {
         <a class="card service-card" appReveal [revealDelay]="(i % 3) * 80" [routerLink]="navPath('services')" [fragment]="service.id">
-          <span class="ghost-num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <span class="service-card__num">{{ (i + 1).toString().padStart(2, '0') }}</span>
           <span class="icon-box"><app-icon [name]="service.icon" [size]="22" /></span>
           <h3>{{ service.title }}</h3>
           <p>{{ service.solution }}</p>
@@ -116,37 +169,20 @@
   </div>
 </section>
 
-<!-- Why us -->
-<section class="section section--muted">
-  <div class="container">
-    <div class="section-head section-head--center">
-      <span class="eyebrow">TrustCode</span>
-      <h2>{{ i18n.t('home.why.title') }}</h2>
-    </div>
-    <div class="why-grid">
-      @for (item of whyItems; track item.title; let i = $index) {
-        <div class="bezel why-card" appReveal [revealDelay]="i * 80">
-          <div class="bezel__core">
-            <span class="icon-box"><app-icon [name]="item.icon" [size]="22" /></span>
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.desc }}</p>
-          </div>
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- Process -->
-<section class="section">
+<!-- Process: "How it works" -->
+<section class="section process-section">
   <div class="container">
     <div class="section-head section-head--center">
       <span class="eyebrow">Workflow</span>
-      <h2>{{ i18n.t('home.process.title') }}</h2>
+      <h2 class="text-gradient">{{ i18n.t('home.process.title') }}</h2>
     </div>
     <ol class="process">
       @for (step of processSteps; track step.num; let i = $index) {
-        <li class="process__step" appReveal [revealDelay]="i * 80">
+        <li class="glass process__step" [class.is-featured]="i === 1" appReveal [revealDelay]="i * 80">
+          <svg class="process__nodes" viewBox="0 0 200 60" aria-hidden="true">
+            <path d="M0 40 L50 40 L70 18 L130 18 L150 40 L200 40" />
+            <circle cx="70" cy="18" r="2.5" /><circle cx="130" cy="18" r="2.5" /><circle cx="50" cy="40" r="2" /><circle cx="150" cy="40" r="2" />
+          </svg>
           <span class="process__num">{{ step.num }}</span>
           <h3>{{ step.title }}</h3>
           <p>{{ step.desc }}</p>
@@ -156,13 +192,66 @@
   </div>
 </section>
 
-<!-- Cases teaser -->
+<!-- Why us: accordion + code window -->
 <section class="section section--muted">
+  <div class="container why">
+    <div class="why__list">
+      <div class="section-head">
+        <span class="eyebrow">TrustCode</span>
+        <h2 class="text-gradient">{{ i18n.t('home.why.title') }}</h2>
+      </div>
+      @for (item of whyItems; track item.title; let i = $index) {
+        <div class="glass why-item" [class.is-open]="openWhy() === i">
+          <button type="button" class="why-item__head" [attr.aria-expanded]="openWhy() === i" [attr.aria-controls]="'why-' + i" (click)="toggleWhy(i)">
+            <span class="why-item__icon"><app-icon [name]="item.icon" [size]="18" /></span>
+            <span class="why-item__title">{{ item.title }}</span>
+            <span class="why-item__sign" aria-hidden="true"></span>
+          </button>
+          <div class="why-item__body" [id]="'why-' + i" role="region">
+            <div><p>{{ item.desc }}</p></div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="why__visual" aria-hidden="true">
+      <div class="glass code">
+        <div class="code__bar"><span class="code__dots"><i></i><i></i><i></i></span><span>POST /v1/loans/score</span></div>
+<pre class="code__body"><span class="c">// Authorization: Bearer ••••••</span>
+&#123;
+  <span class="k">"applicant_id"</span>: <span class="s">"UZ-480213"</span>,
+  <span class="k">"amount"</span>: <span class="n">45000000</span>,
+  <span class="k">"term_months"</span>: <span class="n">24</span>,
+  <span class="k">"checks"</span>: [<span class="s">"katm"</span>, <span class="s">"kyc"</span>, <span class="s">"aml"</span>]
+&#125;
+
+<span class="c">// 200 OK · 84 ms</span>
+&#123; <span class="k">"decision"</span>: <span class="s">"approved"</span>, <span class="k">"score"</span>: <span class="n">742</span> &#125;</pre>
+      </div>
+      <div class="glass mini">
+        <div class="mini__bars">
+          @for (h of miniBars; track $index) {
+            <i [style.height.%]="h" [class.on]="$index === 7"></i>
+          }
+        </div>
+        <ul class="mini__rows">
+          <li><span>Requests</span><b>2.4k/s</b></li>
+          <li><span>P95</span><b>84 ms</b></li>
+          <li><span>Errors</span><b>0.01%</b></li>
+        </ul>
+      </div>
+      <span class="tile why__tile"><app-icon name="shield" [size]="24" /></span>
+    </div>
+  </div>
+</section>
+
+<!-- Cases teaser -->
+<section class="section">
   <div class="container">
     <div class="section-head section-head--split">
       <div>
         <span class="eyebrow">{{ i18n.t('nav.portfolio') }}</span>
-        <h2>{{ i18n.t('home.casesSection.title') }}</h2>
+        <h2 class="text-gradient">{{ i18n.t('home.casesSection.title') }}</h2>
       </div>
       <a class="btn btn--ghost" [routerLink]="navPath('portfolio')">
         {{ i18n.t('home.casesSection.link') }}
@@ -187,13 +276,13 @@
 </section>
 
 <!-- Testimonials placeholder -->
-<section class="section">
+<section class="section section--tight">
   <div class="container">
     <div class="section-head section-head--center">
       <span class="eyebrow">Feedback</span>
-      <h2>{{ i18n.t('home.testimonials.title') }}</h2>
+      <h2 class="text-gradient">{{ i18n.t('home.testimonials.title') }}</h2>
     </div>
-    <div class="testimonials-empty">
+    <div class="glass testimonials-empty">
       <span class="icon-box"><app-icon name="users" [size]="22" /></span>
       <p>{{ i18n.t('home.testimonials.empty') }}</p>
     </div>
@@ -202,18 +291,23 @@
 
 <!-- Final CTA -->
 <section class="section final-cta">
-  <div class="container final-cta__inner">
-    <span class="eyebrow eyebrow--pill">{{ i18n.t('nav.cta') }}</span>
-    <h2>{{ i18n.t('home.cta.title') }}</h2>
-    <p class="lead">{{ i18n.t('home.cta.subtitle') }}</p>
-    <div class="final-cta__actions">
-      <button type="button" class="btn btn--primary btn--lg" (click)="consult.open()">
-        {{ i18n.t('home.cta.ctaPrimary') }}
-        <span class="btn__icon"><app-icon name="arrow-right" [size]="16" /></span>
-      </button>
-      <a class="btn btn--ghost btn--lg" [href]="info.telegramUrl" target="_blank" rel="noopener">
-        <app-icon name="telegram" [size]="16" /> {{ i18n.t('home.cta.ctaSecondary') }}
-      </a>
+  <div class="beam final-cta__beam" aria-hidden="true"></div>
+  <div class="container">
+    <div class="glass final-cta__panel">
+      <div class="final-cta__inner">
+        <span class="eyebrow eyebrow--pill">{{ i18n.t('nav.cta') }}</span>
+        <h2 class="text-gradient">{{ i18n.t('home.cta.title') }}</h2>
+        <p class="lead">{{ i18n.t('home.cta.subtitle') }}</p>
+        <div class="final-cta__actions">
+          <button type="button" class="btn btn--primary btn--lg" (click)="consult.open()">
+            {{ i18n.t('home.cta.ctaPrimary') }}
+            <span class="btn__icon"><app-icon name="arrow-right" [size]="16" /></span>
+          </button>
+          <a class="btn btn--ghost btn--lg" [href]="info.telegramUrl" target="_blank" rel="noopener">
+            <app-icon name="telegram" [size]="16" /> {{ i18n.t('home.cta.ctaSecondary') }}
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

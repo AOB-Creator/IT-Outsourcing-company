@@ -234,6 +234,17 @@
       "stat2Label": "4 Seniors",
       "stat3Label": "Java/Angular"
     },
+    "visual": {
+      "flowTitle": "Loan pipeline",
+      "flowSteps": ["Application intake", "Scoring", "KYC / AML check", "Decision & payout"],
+      "flowOutput": "Output via API",
+      "coreTitle": "API layer for banking systems",
+      "complianceTitle": "Compliance tracking",
+      "complianceRows": ["Overdue", "Pending", "Completed"],
+      "securityTitle": "Security by default",
+      "analyticsTitle": "System analytics",
+      "feed": ["shipped a release", "tests passed", "prepared a report"]
+    },
     "trust": {
       "title": "Experience by the numbers",
       "stats": [

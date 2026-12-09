@@ -1,37 +1,40 @@
 // TrustCode Partners — design tokens
-// Reference: unical.uz uslubi (dark, single blue accent, mono labels).
+// Reference: DataCore uslubi (to'q navy fon, ko'k nur, shisha kartalar, yengil sarlavhalar).
 // Hamma rang/o'lcham faqat shu yerdan olinadi. Komponentlarda hex yozilmaydi.
 
 // Shriftlar index.html <head> ichida ulanadi (DESIGN.md → "Shriftlar").
 
 :root {
   /* ---------- Colors ---------- */
-  --bg:            #08080b;   // sahifa foni
-  --bg-2:          #0d0d12;   // alternativ bo'lim foni
-  --surface:       #131319;   // karta ichi
-  --surface-2:     #1a1a22;   // input, chip
-  --surface-3:     #23232c;   // hover
-  --line:          rgba(255, 255, 255, 0.08);  // chegara
-  --line-strong:   rgba(255, 255, 255, 0.14);
-  --glass:         rgba(255, 255, 255, 0.03);  // header, ghost tugma
+  --bg:            #040811;   // sahifa foni
+  --bg-2:          #060c19;   // alternativ bo'lim foni
+  --surface:       #0b1324;   // karta ichi
+  --surface-2:     #0f192e;   // input, chip
+  --surface-3:     #16223b;   // hover
+  --line:          rgba(148, 178, 255, 0.11);  // chegara
+  --line-strong:   rgba(148, 178, 255, 0.22);
+  --glass:         rgba(148, 178, 255, 0.04);  // header, ghost tugma
+  --glass-fill:    linear-gradient(180deg, rgba(148, 178, 255, 0.075), rgba(148, 178, 255, 0.018)); // shisha karta
 
-  --fg:            #f4f4f6;   // asosiy matn
-  --fg-2:          #b9b9c3;   // paragraf
-  --fg-3:          #86868f;   // yordamchi, caption
-  --fg-4:          #4a4a55;   // katta xira raqamlar (01, 02)
+  --fg:            #eef2fb;   // asosiy matn
+  --fg-2:          #a7b2c9;   // paragraf
+  --fg-3:          #6c7a95;   // yordamchi, caption
+  --fg-4:          #2a3753;   // katta xira raqamlar (01, 02)
 
-  --accent:        #4f7dff;   // CTA, aksent
-  --accent-hover:  #6a91ff;
-  --accent-soft:   #6f97ff;   // ko'k matn, eyebrow
-  --accent-bg:     rgba(79, 125, 255, 0.12);
-  --accent-glow:   rgba(79, 125, 255, 0.35);
+  --accent:        #2f6dff;   // CTA, aksent
+  --accent-hover:  #4a82ff;
+  --accent-soft:   #6f9dff;   // ko'k matn, eyebrow
+  --accent-bg:     rgba(47, 109, 255, 0.14);
+  --accent-glow:   rgba(47, 109, 255, 0.45);
+  --accent-grad:   linear-gradient(180deg, #4f8bff 0%, #2563f0 100%); // tugma, ikonka plitkasi
 
   --star:          #f5b64f;   // reyting
   --success:       #3ecf8e;
 
   /* ---------- Typography ---------- */
-  --font-display:  'Space Grotesk', system-ui, sans-serif;     // h1-h3, raqamlar
-  --font-body:     'Plus Jakarta Sans', system-ui, sans-serif; // matn, tugma
+  // Urbanist'da kirill yo'q: rus matni avtomatik Manrope'ga tushadi.
+  --font-display:  'Urbanist', 'Manrope', system-ui, sans-serif; // sarlavhalar, raqamlar
+  --font-body:     'Urbanist', 'Manrope', system-ui, sans-serif; // matn, tugma
   --font-mono:     'JetBrains Mono', ui-monospace, monospace;  // eyebrow, teg, caption
 
   --fs-h1:   clamp(2.5rem, 5.2vw, 4.7rem);   // 75px desktop
@@ -39,17 +42,17 @@
   --fs-h3:   1.5rem;                         // 24px (katta karta)
   --fs-h4:   1.125rem;                       // 18px (kichik karta)
   --fs-lead: 1.05rem;                        // 16.8px hero paragraf
-  --fs-body: 0.95rem;
+  --fs-body: 1rem;
   --fs-lg:   1.1rem;                         // 17.6px dashboard value
-  --fs-sm:   0.82rem;                        // tugma, nav
+  --fs-sm:   0.875rem;                       // tugma, nav
   --fs-xs:   0.65rem;                        // dashboard label
   --fs-eyebrow: 0.7rem;                      // 11.2px mono
 
-  --lh-tight: 0.98;   // h1
-  --lh-head:  1.05;   // h2
+  --lh-tight: 1.04;   // h1
+  --lh-head:  1.1;    // h2
   --lh-body:  1.625;
-  --ls-h1:   -0.03em;
-  --ls-h2:   -0.03em;
+  --ls-h1:   -0.025em;
+  --ls-h2:   -0.02em;
   --ls-eyebrow: 0.22em;
 
   /* ---------- Radius ---------- */
@@ -57,15 +60,16 @@
   --r-xs:   6px;
   --r-sm:   12px;     // input
   --r-md:   16px;     // kichik karta, chip-karta
-  --r-lg:   22px;     // bezel ichki
-  --r-xl:   28px;     // bezel tashqi
-  --r-2xl:  24px;     // keys karta
+  --r-lg:   18px;     // bezel ichki
+  --r-xl:   22px;     // bezel tashqi
+  --r-2xl:  20px;     // keys karta
+  --r-btn:  12px;     // tugma
 
   /* ---------- Spacing / layout ---------- */
   --container: 1240px;
   --gutter: clamp(16px, 4vw, 32px);
   --section-y: clamp(72px, 9vw, 128px);
-  --header-h: 58px;
+  --header-h: 60px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
@@ -75,7 +79,8 @@
   --space-16: 64px;
 
   /* ---------- Effects ---------- */
-  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-inset: inset 0 1px 0 rgba(200, 218, 255, 0.08);
+  --shadow-card:  0 24px 60px -28px rgba(0, 0, 0, 0.8);
   --shadow-glow:  0 0 80px -10px var(--accent-glow);
   --blur-glass:   blur(24px);
 

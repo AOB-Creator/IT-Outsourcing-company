@@ -6,17 +6,18 @@
   z-index: 50;
   width: min(1200px, calc(100% - 32px));
   height: var(--header-h);
-  padding: 0 8px 0 18px;
-  border-radius: var(--r-pill);
-  background: rgba(13, 13, 18, 0.55);
+  padding: 0 8px 0 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(148, 178, 255, 0.06), rgba(148, 178, 255, 0.015)), rgba(6, 12, 25, 0.6);
   border: 1px solid var(--line);
+  box-shadow: var(--shadow-inset);
   backdrop-filter: var(--blur-glass);
   -webkit-backdrop-filter: var(--blur-glass);
   transition: background var(--dur), border-color var(--dur), box-shadow var(--dur);
 }
 
 .header--scrolled {
-  background: rgba(13, 13, 18, 0.85);
+  background: linear-gradient(180deg, rgba(148, 178, 255, 0.06), rgba(148, 178, 255, 0.015)), rgba(6, 12, 25, 0.88);
   border-color: var(--line-strong);
   box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.6);
 }
@@ -47,20 +48,21 @@
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  background: var(--accent-grad);
   color: #fff;
+  border: 1px solid rgba(160, 195, 255, 0.45);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  box-shadow: 0 0 20px -4px var(--accent-glow);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 20px -4px var(--accent-glow);
   transition: transform var(--dur-fast);
 }
 
 .header__logo:hover .header__logo-mark { transform: rotate(-6deg); }
 
 .header__logo-text {
-  font-size: 15px;
-  letter-spacing: -0.02em;
+  font-size: 16px;
+  letter-spacing: -0.01em;
   em { font-style: normal; color: var(--accent-soft); }
 }
 
@@ -81,14 +83,14 @@
   a {
     display: block;
     padding: 7px 14px;
-    border-radius: var(--r-pill);
+    border-radius: 10px;
     font-size: var(--fs-sm);
     font-weight: 500;
     color: var(--fg-2);
     transition: color var(--dur-fast), background var(--dur-fast);
 
-    &:hover { color: var(--fg); background: rgba(255, 255, 255, 0.04); }
-    &.is-active { color: var(--fg); background: rgba(255, 255, 255, 0.07); }
+    &:hover { color: var(--fg); background: rgba(148, 178, 255, 0.06); }
+    &.is-active { color: var(--fg); background: rgba(148, 178, 255, 0.1); }
   }
 }
 
@@ -97,15 +99,15 @@
   align-items: center;
   gap: 10px;
 
-  .btn { height: 40px; }
+  .btn { height: 40px; padding: 0 18px; }
 }
 
 .lang-switch {
   display: inline-flex;
   padding: 3px;
   gap: 2px;
-  border-radius: var(--r-pill);
-  background: var(--surface);
+  border-radius: 10px;
+  background: rgba(148, 178, 255, 0.05);
   border: 1px solid var(--line);
 }
 
@@ -113,7 +115,7 @@
   border: 0;
   background: transparent;
   padding: 5px 9px;
-  border-radius: var(--r-pill);
+  border-radius: 7px;
   font: 500 0.66rem var(--font-mono);
   letter-spacing: 0.08em;
   color: var(--fg-3);
@@ -130,7 +132,7 @@
   width: 40px;
   height: 40px;
   border: 1px solid var(--line);
-  border-radius: 50%;
+  border-radius: 10px;
   background: var(--glass);
   color: var(--fg);
   cursor: pointer;
@@ -149,10 +151,10 @@
     padding: 0 var(--gutter);
     border-radius: 0;
     border-width: 0 0 1px;
-    background: rgba(8, 8, 11, 0.97);
+    background: rgba(4, 8, 17, 0.97);
   }
 
-  .header--scrolled { background: rgba(8, 8, 11, 0.98); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7); }
+  .header--scrolled { background: rgba(4, 8, 17, 0.98); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7); }
 
   .header__nav {
     position: absolute;

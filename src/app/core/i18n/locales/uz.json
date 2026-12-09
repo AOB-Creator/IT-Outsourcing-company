@@ -234,6 +234,17 @@
       "stat2Label": "4 Senior",
       "stat3Label": "Java/Angular"
     },
+    "visual": {
+      "flowTitle": "Kredit konveyeri",
+      "flowSteps": ["Ariza qabul qilish", "Skoring", "KYC / AML tekshiruvi", "Qaror va berish"],
+      "flowOutput": "API orqali",
+      "coreTitle": "Bank tizimlari uchun API qatlami",
+      "complianceTitle": "Muvofiqlik nazorati",
+      "complianceRows": ["Muddati o'tgan", "Kutilmoqda", "Bajarildi"],
+      "securityTitle": "Xavfsizlik — standart sifatida",
+      "analyticsTitle": "Tizim analitikasi",
+      "feed": ["reliz chiqardi", "testlar o'tdi", "hisobot tayyorladi"]
+    },
     "trust": {
       "title": "Raqamlarda tajriba",
       "stats": [
